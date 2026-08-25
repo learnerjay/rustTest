@@ -62,6 +62,7 @@ where
 // an `AppError` can be converted into an HTTP response.
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
+		log::debug!(">>> Entering into_response()");
         //
         let body = Json(json!({
             "error": self.to_string()
@@ -72,6 +73,7 @@ impl IntoResponse for AppError {
             }
             _ => (StatusCode::INTERNAL_SERVER_ERROR, body),
         };
+		log::debug!("<<< Exiting into_response()");
         response_tuple.into_response()
     }
 }
