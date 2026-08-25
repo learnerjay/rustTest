@@ -18,7 +18,9 @@ pub async fn follow_user(
     Path(username): Path<String>,
     curr_user_id: UserId,
 ) -> (StatusCode, Json<Value>) {
+	log::debug!(">>> Entering follow_user()");
     //
+	log::error!("Exception in follow_user(): (unprintable)");
     match state.user_repo.follow_user(&curr_user_id, &username).await {
         Ok(profile) => (StatusCode::OK, Json(json!({ "profile": profile }))),
         Err(err) => match err {
